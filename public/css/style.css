@@ -368,3 +368,44 @@ html.light-mode header {
   background-color: rgba(255, 255, 255, 0.85) !important;
   border-bottom-color: rgba(0, 0, 0, 0.1) !important;
 }
+/* =========================================
+   FLOATING PILL NAVBAR (DESKTOP)
+   ========================================= */
+@media (min-width: 640px) {
+  header {
+    top: 16px !important;
+    left: 50% !important;
+    right: auto !important;
+    transform: translateX(-50%);
+    width: min(92%, 1120px);
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    background-color: rgba(18, 18, 18, 0.58) !important;
+    backdrop-filter: blur(22px) saturate(160%);
+    -webkit-backdrop-filter: blur(22px) saturate(160%);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                width 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                background-color 0.3s ease,
+                box-shadow 0.3s ease;
+  }
+
+  /* Saat di-scroll ke bawah -> mengecil */
+  header.desktop-nav-shrink {
+    transform: translateX(-50%) translateY(-4px) scale(0.92);
+    width: min(84%, 920px);
+    background-color: rgba(18, 18, 18, 0.78) !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  }
+
+  /* Mode Terang untuk Floating Pill Desktop */
+  html.light-mode header {
+    background-color: rgba(255, 255, 255, 0.65) !important;
+    border-color: rgba(0, 0, 0, 0.1) !important;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  }
+
+  html.light-mode header.desktop-nav-shrink {
+    background-color: rgba(255, 255, 255, 0.85) !important;
+  }
+}
