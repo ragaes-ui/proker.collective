@@ -26,3 +26,43 @@ applyTheme(localStorage.getItem(THEME_KEY) || 'dark');
 document.addEventListener('DOMContentLoaded', () => {
   applyTheme(localStorage.getItem(THEME_KEY) || 'dark');
 });
+// Efek mengecil saat scroll ke bawah & membesar saat scroll ke atas
+(function () {
+  let lastScrollY = window.scrollY;
+  let ticking = false;
+
+  function updateBottomNav() {
+    const nav = document.querySelector('nav.sm\\:hidden');
+    if (!nav) {
+      ticking = false;
+      return;
+    }
+
+    const currentScrollY = window.scrollY;
+
+    // Kalau masih di paling atas halaman, selalu ukuran normal
+    if (currentScrollY <= 40) {
+      nav.classList.remove('nav-shrink');
+    } else if (currentScrollY > lastScrollY + 6) {
+      // Scroll ke bawah -> mengecil
+      nav.classList.add('nav-shrink');
+    } else if (currentScrollY < lastScrollY - 6) {
+      // Scroll ke atas -> membesar
+      nav.classList.remove('nav-shrink');
+    }
+
+    lastScrollY = currentScrollY;
+    ticking = false;
+  }
+
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (!ticking) {
+        window.requestAnimationFrame(updateBottomNav);
+        ticking = true;
+      }
+    },
+    { passive: true }
+  );
+})();

@@ -295,3 +295,76 @@ html.light-mode .hero-overlay {
     #f8f8f8 100%
   ) !important;
 }
+/* Bottom Tab Bar di Mode Terang */
+html.light-mode nav.sm\:hidden {
+  background-color: rgba(255, 255, 255, 0.92) !important;
+  border-top-color: rgba(0, 0, 0, 0.1) !important;
+}
+html.light-mode nav.sm\:hidden a {
+  color: #171717 !important;
+}
+/* Floating Liquid Glass Bottom Tab Bar - Light Mode */
+html.light-mode nav.sm\:hidden {
+  background-color: rgba(255, 255, 255, 0.58) !important;
+  border-color: rgba(255, 255, 255, 0.75) !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+}
+html.light-mode nav.sm\:hidden a {
+  color: #262626 !important;
+}
+html.light-mode nav.sm\:hidden a.text-amber-400 {
+  color: #d97706 !important;
+}
+/* Animasi scroll pada Floating Liquid Glass Bottom Tab Bar */
+nav.sm\:hidden {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 0.3s ease,
+              box-shadow 0.3s ease;
+  transform-origin: center bottom;
+}
+
+nav.sm\:hidden.nav-shrink {
+  transform: translateY(10px) scale(0.84);
+  opacity: 0.78;
+}
+/* =========================================
+   PERBAIKAN KONTRAS MODE TERANG
+   ========================================= */
+
+/* Ubah kuning terang (amber-400) jadi amber gelap agar terbaca di background putih */
+html.light-mode .text-amber-400,
+html.light-mode .text-amber-400\/80 {
+  color: #b45309 !important; /* amber-700 */
+}
+
+/* Pertajam teks abu-abu di Mode Terang */
+html.light-mode .text-neutral-300,
+html.light-mode .text-neutral-400,
+html.light-mode .text-neutral-500 {
+  color: #404040 !important; /* neutral-700 */
+}
+
+/* Pertajam teks putih agar jadi hitam pekat */
+html.light-mode .text-white {
+  color: #171717 !important; /* neutral-900 */
+}
+
+/* Rapikan tombol/badge transparan putih di Mode Terang */
+html.light-mode .border-white\/10,
+html.light-mode .border-white\/15,
+html.light-mode .border-white\/20 {
+  border-color: rgba(0, 0, 0, 0.15) !important;
+}
+
+/* Pastikan tombol utama tetap kontras */
+html.light-mode #nav-ticket-btn,
+html.light-mode .bg-amber-400 {
+  background-color: #f59e0b !important; /* amber-500 */
+  color: #171717 !important;
+}
+
+/* Beri bayangan tipis pada navbar atas di Mode Terang */
+html.light-mode header {
+  background-color: rgba(255, 255, 255, 0.85) !important;
+  border-bottom-color: rgba(0, 0, 0, 0.1) !important;
+}
