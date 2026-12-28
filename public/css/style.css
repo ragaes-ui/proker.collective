@@ -272,7 +272,7 @@ html.light-mode footer {
 }
 
 .hero-bg-stage {
-  background-image: url('/img/bg-konser.jpg');
+  background-image: url('/img/bg-konser-new.jpg');
   background-size: cover;
   background-position: center;
   filter: grayscale(100%) contrast(115%);
