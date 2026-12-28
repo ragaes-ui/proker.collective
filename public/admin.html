@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin - proker.collective</title>
+  <link rel="icon" type="image/jpeg" href="/img/prokerlogo.jpg" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .font-display { font-family: 'Syne', sans-serif; }
+  </style>
+</head>
+<body class="bg-black text-white antialiased">
+
+  <!-- LOGIN SECTION -->
+  <div id="loginBox" class="min-h-screen flex items-center justify-center px-5">
+    <form id="loginForm" class="w-full max-w-sm bg-neutral-950 border border-white/15 p-8 rounded-2xl space-y-5">
+      <div class="text-center">
+        <img src="/img/prokerlogo.jpg" alt="proker.collective" class="w-16 h-16 object-contain mx-auto mb-3 rounded-lg" />
+        <h1 class="font-display text-2xl font-bold">proker.collective</h1>
+        <p class="text-xs text-neutral-400 mt-1">Login Admin Panel</p>
+      </div>
+      <div id="loginError" class="hidden p-3 rounded-xl bg-red-500/10 border border-red-500/30 text-red-400 text-xs"></div>
+      <input id="loginUser" type="text" placeholder="Username" required class="w-full px-4 py-3 rounded-xl bg-black border border-white/15 text-white text-sm focus:outline-none focus:border-white" />
+      <input id="loginPass" type="password" placeholder="Password" required class="w-full px-4 py-3 rounded-xl bg-black border border-white/15 text-white text-sm focus:outline-none focus:border-white" />
+      <button type="submit" class="w-full py-3 rounded-xl bg-white text-black font-bold hover:bg-neutral-200 transition">Masuk</button>
+    </form>
+  </div>
+
+  <!-- DASHBOARD SECTION -->
+  <div id="dashboard" class="hidden max-w-4xl mx-auto px-5 py-12">
+    <div class="flex flex-wrap justify-between items-center gap-4 mb-8">
+      <div class="flex items-center gap-3">
+        <img src="/img/prokerlogo.jpg" alt="proker.collective" class="w-10 h-10 object-contain rounded-md" />
+        <div>
+          <h1 class="font-display text-2xl md:text-3xl font-bold">Admin Dashboard</h1>
+          <p class="text-sm text-neutral-400">Login sebagai: <span id="activeAdminName" class="text-white font-semibold">admin</span></p>
+        </div>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button onclick="toggleProfileBox()" class="px-4 py-2.5 rounded-xl bg-white/10 text-sm font-semibold hover:bg-white/20 transition">Pengaturan Akun</button>
+        <a href="/" class="px-4 py-2.5 rounded-xl bg-white/10 text-sm font-semibold hover:bg-white/20 transition">Lihat Beranda</a>
+        <button onclick="logout()" class="px-4 py-2.5 rounded-xl bg-red-500/20 text-red-400 text-sm font-semibold hover:bg-red-500/30 transition">Logout</button>
+      </div>
+    </div>
+
+    <!-- MENU UBAH USERNAME & PASSWORD -->
+    <form id="profileForm" class="hidden space-y-4 bg-neutral-950 border border-white/15 p-6 md:p-8 rounded-2xl mb-10">
+      <div class="flex justify-between items-center">
+        <h2 class="font-display text-xl text-white">Ubah Username & Password</h2>
+        <button type="button" onclick="toggleProfileBox()" class="text-xs text-neutral-400 hover:text-white">Tutup</button>
+      </div>
+      <div class="grid md:grid-cols-2 gap-4">
+        <input id="newUsername" type="text" placeholder="Username baru (opsional)" class="px-4 py-3 rounded-xl bg-black border border-white/15 text-white text-sm focus:outline-none focus:border-white" />
+        <input id="newPassword" type="password" placeholder="Password baru min. 6 karakter (opsional)" class="px-4 py-3 rounded-xl bg-black border border-white/15 text-white text-sm focus:outline-none focus:border-white" />
+      </div>
+      <input id="currentPassword" type="password" placeholder="Password saat ini (wajib untuk konfirmasi)" required class="w-full px-4 py-3 rounded-xl bg-black border border-white/15 text-white text-sm focus:outline-none focus:border-white" />
+      <button type="submit" class="px-6 py-3 rounded-xl bg-white text-black font-bold text-sm hover:bg-neutral-200 transition">Simpan Perubahan Akun</button>
+    </form>
+
+    <!-- FORM TAMBAH / EDIT EVENT -->
+    <form id="eventForm" class="space-y-5 bg-neutral-950 border border-white/15 p-6 md:p-8 rounded-2xl mb-12">
+      <div class="flex justify-between items-center">
+        <h2 id="formHeading" class="font-display text-xl text-white">Post Event Baru</h2>
+        <button id="cancelEditBtn" type="button" onclick="cancelEdit()" class="hidden text-xs text-red-400 font-bold hover:underline">Batal Edit</button>
+      </div>
+      <div class="grid md:grid-cols-2 gap-4">
+        <input name="title" placeholder="Nama Event" required class="px-4 py-3 rounded-xl bg-black border border-white/15 text-white focus:outline-none focus:border-white" />
+        <input name="dateLabel" placeholder="Tanggal (misal: 15 Agu 2027 atau Coming Soon)" required class="px-4 py-3 rounded-xl bg-black border border-white/15 text-white focus:outline-none focus:border-white" />
+      </div>
+      <div class="grid md:grid-cols-2 gap-4">
+        <input name="countdownTarget" type="datetime-local" required class="px-4 py-3 rounded-xl bg-black border border-white/15 text-white focus:outline-none focus:border-white" />
+        <input name="venue" placeholder="Venue / Lokasi (misal: TBA)" required class="px-4 py-3 rounded-xl bg-black border border-white/15 text-white focus:outline-none focus:border-white" />
+      </div>
+      <input name="ticketUrl" type="url" placeholder="Link Utama Vendor Tiketing (https://...)" required class="w-full px-4 py-3 rounded-xl bg-black border border-white/15 text-white focus:outline-none focus:border-white" />
+      <textarea name="description" rows="2" placeholder="Deskripsi singkat event" class="w-full px-4 py-3 rounded-xl bg-black border border-white/15 text-white focus:outline-none focus:border-white"></textarea>
+      <input name="lineupsRaw" placeholder="Lineup dipisah koma (contoh: Day 1: Band A, Day 2: Band B)" class="w-full px-4 py-3 rounded-xl bg-black border border-white/15 text-white focus:outline-none focus:border-white" />
+      <div>
+        <label class="block text-xs font-bold uppercase text-neutral-400 mb-2">Poster Event (kosongkan jika tidak ingin ganti saat edit)</label>
+        <input name="poster" type="file" accept="image/*" class="text-sm text-neutral-400 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:bg-white file:text-black file:font-semibold file:cursor-pointer hover:file:bg-neutral-200" />
+      </div>
+      <div>
+        <div class="flex justify-between items-center mb-2">
+          <label class="text-xs font-bold uppercase text-neutral-400">Kategori Tiket</label>
+          <button type="button" onclick="addTicketRow()" class="text-xs text-white font-bold hover:underline">+ Tambah Tier</button>
+        </div>
+        <div id="ticketRows" class="space-y-2"></div>
+      </div>
+
+      <div class="space-y-3 pt-2">
+        <label class="flex items-center gap-2 text-sm text-neutral-300 cursor-pointer">
+          <input type="checkbox" name="isFeatured" checked class="accent-white w-4 h-4" />
+          Jadikan event utama (Hero) di beranda
+        </label>
+        <label class="flex items-center gap-2 text-sm text-neutral-300 cursor-pointer">
+          <input type="checkbox" name="isComingSoon" class="accent-white w-4 h-4" />
+          Mode Coming Soon (Event belum dibuka / sembunyikan tombol beli tiket)
+        </label>
+      </div>
+
+      <button id="submitBtn" type="submit" class="w-full py-3.5 rounded-xl bg-white text-black font-bold hover:bg-neutral-200 transition">Publish ke Beranda</button>
+    </form>
+
+    <!-- DAFTAR EVENT AKTIF -->
+    <div class="bg-neutral-950 border border-white/15 rounded-2xl overflow-hidden">
+      <div class="p-4 border-b border-white/10 font-display text-lg">Daftar Event Aktif</div>
+      <div id="eventList" class="divide-y divide-white/10 text-sm"></div>
+    </div>
+  </div>
+
+  <script>
+    const TOKEN_KEY = 'proker_admin_token';
+    const getToken = () => localStorage.getItem(TOKEN_KEY);
+    let editingEventId = null;
+    let cachedEvents = [];
+
+    async function checkAuth() {
+      const token = getToken();
+      if (!token) return showLogin();
+
+      try {
+        const res = await fetch('/api/auth/me', {
+          headers: { Authorization: 'Bearer ' + token },
+        });
+        if (res.ok) {
+          const data = await res.json();
+          document.getElementById('activeAdminName').textContent = data.username || 'admin';
+          document.getElementById('newUsername').value = data.username || '';
+          showDashboard();
+        } else if (res.status === 401) {
+          localStorage.removeItem(TOKEN_KEY);
+          showLogin();
+        } else {
+          showDashboard();
+        }
+      } catch (err) {
+        console.error('Gagal cek sesi:', err);
+        showLogin();
+      }
+    }
+
+    function showLogin() {
+      document.getElementById('loginBox').classList.remove('hidden');
+      document.getElementById('dashboard').classList.add('hidden');
+    }
+
+    function showDashboard() {
+      document.getElementById('loginBox').classList.add('hidden');
+      document.getElementById('dashboard').classList.remove('hidden');
+      loadAdminEvents();
+    }
+
+    function logout() {
+      localStorage.removeItem(TOKEN_KEY);
+      showLogin();
+    }
+
+    function toggleProfileBox() {
+      document.getElementById('profileForm').classList.toggle('hidden');
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errBox = document.getElementById('loginError');
+      errBox.classList.add('hidden');
+
+      const res = await fetch('/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          username: document.getElementById('loginUser').value.trim(),
+          password: document.getElementById('loginPass').value,
+        }),
+      });
+      const data = await res.json();
+      if (res.ok && data.token) {
+        localStorage.setItem(TOKEN_KEY, data.token);
+        document.getElementById('activeAdminName').textContent = data.username || 'admin';
+        document.getElementById('newUsername').value = data.username || '';
+        showDashboard();
+      } else {
+        errBox.textContent = data.error || 'Login gagal.';
+        errBox.classList.remove('hidden');
+      }
+    });
+
+    document.getElementById('profileForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const res = await fetch('/api/auth/profile', {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: 'Bearer ' + getToken(),
+        },
+        body: JSON.stringify({
+          newUsername: document.getElementById('newUsername').value.trim(),
+          newPassword: document.getElementById('newPassword').value,
+          currentPassword: document.getElementById('currentPassword').value,
+        }),
+      });
+      const data = await res.json();
+      if (res.ok) {
+        if (data.token) localStorage.setItem(TOKEN_KEY, data.token);
+        document.getElementById('activeAdminName').textContent = data.username;
+        document.getElementById('newPassword').value = '';
+        document.getElementById('currentPassword').value = '';
+        alert('Username / Password berhasil diperbarui!');
+        toggleProfileBox();
+      } else {
+        alert(data.error || 'Gagal memperbarui akun.');
+      }
+    });
+
+    function addTicketRow(name = '', price = '', url = '') {
+      const div = document.createElement('div');
+      div.className = 'grid md:grid-cols-3 gap-2 ticket-row';
+      div.innerHTML = `
+        <input placeholder="Tier (Presale 1)" value="${name}" class="t-name px-3 py-2 rounded-xl bg-black border border-white/15 text-sm focus:outline-none focus:border-white" />
+        <input placeholder="Harga (Rp 150.000)" value="${price}" class="t-price px-3 py-2 rounded-xl bg-black border border-white/15 text-sm focus:outline-none focus:border-white" />
+        <input placeholder="Link spesifik (opsional)" value="${url}" class="t-url px-3 py-2 rounded-xl bg-black border border-white/15 text-sm focus:outline-none focus:border-white" />
+      `;
+      document.getElementById('ticketRows').appendChild(div);
+    }
+    addTicketRow();
+
+    function startEdit(id) {
+      const ev = cachedEvents.find(item => item._id === id);
+      if (!ev) return;
+
+      editingEventId = id;
+      const form = document.getElementById('eventForm');
+      form.title.value = ev.title || '';
+      form.dateLabel.value = ev.dateLabel || '';
+      form.countdownTarget.value = ev.countdownTarget ? String(ev.countdownTarget).slice(0, 16) : '';
+      form.venue.value = ev.venue || '';
+      form.ticketUrl.value = ev.ticketUrl || '';
+      form.description.value = ev.description || '';
+      form.lineupsRaw.value = (ev.lineups || []).join(', ');
+      form.isFeatured.checked = Boolean(ev.isFeatured);
+      form.isComingSoon.checked = Boolean(ev.isComingSoon);
+
+      const ticketRows = document.getElementById('ticketRows');
+      ticketRows.innerHTML = '';
+      if (ev.tickets && ev.tickets.length) {
+        ev.tickets.forEach(t => addTicketRow(t.name || '', t.price || '', t.url || ''));
+      } else {
+        addTicketRow();
+      }
+
+      document.getElementById('formHeading').textContent = 'Edit Event: ' + ev.title;
+      document.getElementById('submitBtn').textContent = 'Simpan Perubahan Event';
+      document.getElementById('cancelEditBtn').classList.remove('hidden');
+      form.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function cancelEdit() {
+      editingEventId = null;
+      const form = document.getElementById('eventForm');
+      form.reset();
+      document.getElementById('ticketRows').innerHTML = '';
+      addTicketRow();
+      document.getElementById('formHeading').textContent = 'Post Event Baru';
+      document.getElementById('submitBtn').textContent = 'Publish ke Beranda';
+      document.getElementById('cancelEditBtn').classList.add('hidden');
+    }
+
+    async function loadAdminEvents() {
+      const res = await fetch('/api/events');
+      const events = await res.json();
+      cachedEvents = events;
+      const list = document.getElementById('eventList');
+      if (!events.length) {
+        list.innerHTML = '<div class="p-6 text-center text-neutral-500">Belum ada event.</div>';
+        return;
+      }
+      list.innerHTML = events.map(ev => {
+        const heroBadge = ev.isFeatured
+          ? '<span class="px-2 py-0.5 text-[10px] rounded-full bg-white text-black font-bold">HERO</span>'
+          : '';
+        const soonBadge = ev.isComingSoon
+          ? '<span class="px-2 py-0.5 text-[10px] rounded-full bg-white/15 text-neutral-300 font-bold border border-white/20">COMING SOON</span>'
+          : '';
+
+        return `
+          <div class="p-4 flex justify-between items-center gap-3">
+            <div>
+              <p class="font-bold flex flex-wrap items-center gap-2">
+                <span>${ev.title}</span>
+                ${heroBadge}${soonBadge}
+              </p>
+              <p class="text-xs text-neutral-400 mt-0.5">${ev.dateLabel} •${ev.venue}</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <button onclick="startEdit('${ev._id}')" class="text-white hover:underline text-xs font-bold">Edit</button>
+              <button onclick="deleteEvent('${ev._id}')" class="text-red-400 hover:text-red-300 text-xs font-bold">Hapus</button>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    document.getElementById('eventForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const formData = new FormData(e.target);
+      formData.set('isFeatured', e.target.isFeatured.checked);
+      formData.set('isComingSoon', e.target.isComingSoon.checked);
+
+      const tickets = Array.from(document.querySelectorAll('.ticket-row')).map(row => ({
+        name: row.querySelector('.t-name').value.trim(),
+        price: row.querySelector('.t-price').value.trim() || 'TBA',
+        url: row.querySelector('.t-url').value.trim(),
+      })).filter(t => t.name);
+
+      formData.append('ticketsJson', JSON.stringify(tickets));
+
+      const url = editingEventId ? '/api/events/' + editingEventId : '/api/events';
+      const method = editingEventId ? 'PUT' : 'POST';
+
+      const res = await fetch(url, {
+        method,
+        headers: { Authorization: 'Bearer ' + getToken() },
+        body: formData,
+      });
+
+      if (res.status === 401) return logout();
+      if (res.ok) {
+        alert(editingEventId ? 'Event berhasil diperbarui!' : 'Event berhasil diposting!');
+        cancelEdit();
+        loadAdminEvents();
+      } else {
+        const d = await res.json();
+        alert(d.error || 'Gagal menyimpan event.');
+      }
+    });
+
+    async function deleteEvent(id) {
+      if (!confirm('Hapus event ini?')) return;
+      const res = await fetch('/api/events/' + id, {
+        method: 'DELETE',
+        headers: { Authorization: 'Bearer ' + getToken() },
+      });
+      if (res.status === 401) return logout();
+      loadAdminEvents();
+    }
+
+    checkAuth();
+  </script>
+</body>
+</html>

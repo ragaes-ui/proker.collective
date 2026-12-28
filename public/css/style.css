@@ -1,0 +1,297 @@
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.font-display {
+  font-family: 'Syne', sans-serif;
+}
+
+/* Animasi Marquee */
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 24s linear infinite;
+}
+
+/* Animasi Glow Pulse */
+@keyframes glowPulse {
+  0%, 100% { transform: scale(1); opacity: 0.22; }
+  50% { transform: scale(1.12); opacity: 0.35; }
+}
+.animate-glow {
+  animation: glowPulse 6s ease-in-out infinite;
+}
+
+/* Animasi Preloader Bar */
+@keyframes loadBar {
+  0% { width: 0%; }
+  60% { width: 75%; }
+  100% { width: 100%; }
+}
+.animate-loadbar {
+  animation: loadBar 1.1s ease-out forwards;
+}
+
+/* Animasi Reveal saat Scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Transisi Tab Lineup */
+.tab-panel {
+  animation: fadeTab 0.35s ease;
+}
+@keyframes fadeTab {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+/* Animasi Timbul Saat Halaman Dibuka */
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: translateY(24px) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.hero-pop {
+  opacity: 0;
+  animation: popIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.delay-1 { animation-delay: 0.15s; }
+.delay-2 { animation-delay: 0.3s; }
+.delay-3 { animation-delay: 0.45s; }
+.delay-4 { animation-delay: 0.6s; }
+.delay-5 { animation-delay: 0.75s; }
+/* ===== TEMA MONOKROM (SESUAI LOGO PROKER.COLLECTIVE) ===== */
+body {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+}
+
+/* Override glow agar jadi cahaya putih lembut (bukan kuning) */
+.animate-glow {
+  background: radial-gradient(circle at center, rgba(255, 255, 255, 0.14), transparent 60%) !important;
+}
+
+/* Override cepat warna amber ke monokrom putih/hitam */
+.bg-amber-400 {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+}
+.hover\:bg-amber-300:hover,
+.hover\:bg-amber-400:hover {
+  background-color: #e5e5e5 !important;
+  color: #000000 !important;
+}
+.text-amber-400,
+.text-amber-400\/80,
+.text-amber-400\/50 {
+  color: #ffffff !important;
+}
+.hover\:text-amber-400:hover {
+  color: #ffffff !important;
+}
+.border-amber-400\/30,
+.border-amber-400\/50,
+.border-amber-400\/60,
+.border-amber-300 {
+  border-color: rgba(255, 255, 255, 0.35) !important;
+}
+.bg-amber-400\/10,
+.bg-amber-400\/20 {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+}
+.shadow-amber-400\/20 {
+  --tw-shadow-color: rgba(255, 255, 255, 0.18) !important;
+}
+.accent-amber-400 {
+  accent-color: #ffffff !important;
+}
+/* ===== EFEK ESTETIK HERO MONOKROM ===== */
+
+/* 1. Background Grid Halus dengan Efek Memudar */
+.hero-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: radial-gradient(ellipse at center, black 35%, transparent 78%);
+  mask-image: radial-gradient(ellipse at center, black 35%, transparent 78%);
+}
+
+/* 2. Efek Kilau Shimmer pada Judul */
+@keyframes textShimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+.text-shimmer {
+  background: linear-gradient(
+    90deg,
+    #737373 0%,
+    #ffffff 40%,
+    #ffffff 60%,
+    #737373 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  animation: textShimmer 5s linear infinite;
+}
+
+/* 3. Animasi Equalizer / Soundwave Mini */
+@keyframes eqBounce {
+  0%, 100% { height: 4px; }
+  50% { height: 14px; }
+}
+.eq-bar {
+  width: 2.5px;
+  background-color: #ffffff;
+  border-radius: 999px;
+  animation: eqBounce 0.9s ease-in-out infinite;
+}
+.eq-bar:nth-child(2) { animation-delay: 0.2s; }
+.eq-bar:nth-child(3) { animation-delay: 0.4s; }
+.eq-bar:nth-child(4) { animation-delay: 0.1s; }
+/* ===== MODE TERANG (LIGHT MODE) ===== */
+html.light-mode body {
+  background-color: #f8f8f8 !important;
+  color: #0a0a0a !important;
+}
+
+/* Header & Preloader */
+html.light-mode header {
+  background-color: rgba(255, 255, 255, 0.85) !important;
+  border-bottom-color: rgba(0, 0, 0, 0.1) !important;
+}
+html.light-mode #preloader {
+  background-color: #ffffff !important;
+}
+
+/* Card & Surface */
+html.light-mode .bg-black,
+html.light-mode .bg-neutral-950,
+html.light-mode .bg-neutral-950\/60,
+html.light-mode .bg-neutral-900,
+html.light-mode .bg-neutral-900\/40 {
+  background-color: #ffffff !important;
+}
+
+html.light-mode .bg-white\/5,
+html.light-mode .bg-white\/10 {
+  background-color: rgba(0, 0, 0, 0.05) !important;
+}
+html.light-mode .hover\:bg-white\/10:hover,
+html.light-mode .hover\:bg-white\/20:hover {
+  background-color: rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Teks */
+html.light-mode .text-white {
+  color: #0a0a0a !important;
+}
+html.light-mode .text-neutral-300,
+html.light-mode .text-neutral-400 {
+  color: #525252 !important;
+}
+html.light-mode .text-neutral-500 {
+  color: #737373 !important;
+}
+
+/* Border */
+html.light-mode .border-white\/5,
+html.light-mode .border-white\/10,
+html.light-mode .border-white\/15,
+html.light-mode .border-white\/20 {
+  border-color: rgba(0, 0, 0, 0.12) !important;
+}
+html.light-mode .hover\:border-white\/50:hover {
+  border-color: rgba(0, 0, 0, 0.45) !important;
+}
+
+/* Tombol Utama & Marquee tetap kontras (Hitam dengan teks Putih) */
+html.light-mode .bg-white.text-black,
+html.light-mode a.bg-white,
+html.light-mode button.bg-white {
+  background-color: #0a0a0a !important;
+  color: #ffffff !important;
+}
+html.light-mode .hover\:bg-neutral-200:hover {
+  background-color: #262626 !important;
+}
+
+/* Efek Hero di Mode Terang */
+html.light-mode .hero-grid {
+  background-image:
+    linear-gradient(to right, rgba(0, 0, 0, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.06) 1px, transparent 1px);
+}
+html.light-mode .animate-glow {
+  background: radial-gradient(circle at center, rgba(0, 0, 0, 0.06), transparent 60%) !important;
+}
+html.light-mode .text-shimmer {
+  background: linear-gradient(90deg, #737373 0%, #0a0a0a 40%, #0a0a0a 60%, #737373 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+}
+html.light-mode .eq-bar {
+  background-color: #0a0a0a;
+}
+
+/* Logo hitam di-invert jadi putih? Tidak perlu—logo proker tetap keren pakai rounded + border tipis */
+html.light-mode header img {
+  border: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+/* Footer */
+html.light-mode footer {
+  border-top-color: rgba(0, 0, 0, 0.1) !important;
+}
+/* ===== BACKGROUND PANGGUNG KONSER HERO ===== */
+@keyframes slowZoom {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+.hero-bg-stage {
+  background-image: url('/img/bg-konser.jpg');
+  background-size: cover;
+  background-position: center;
+  filter: grayscale(100%) contrast(115%);
+  opacity: 0.35;
+  animation: slowZoom 22s ease-in-out infinite;
+}
+
+/* Di Mode Terang, gambar panggung tetap jelas & estetik */
+html.light-mode .hero-bg-stage {
+  opacity: 0.45 !important;
+  filter: grayscale(100%) contrast(110%) invert(100%);
+}
+
+/* Ubah overlay hitam jadi overlay putih tipis di Mode Terang */
+html.light-mode .hero-overlay {
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(255, 255, 255, 0.35) 50%,
+    #f8f8f8 100%
+  ) !important;
+}

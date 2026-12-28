@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>proker.collective</title>
+  <link rel="icon" type="image/jpeg" href="/img/prokerlogo.jpg" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="bg-neutral-950 text-white antialiased overflow-x-hidden">
+
+  <!-- PRELOADER -->
+  <div id="preloader" class="fixed inset-0 z-[100] bg-neutral-950 flex flex-col items-center justify-center transition-all duration-700 ease-in-out">
+    <p class="text-[11px] font-bold uppercase tracking-[0.45em] text-amber-400/80 mb-3 animate-pulse">Preparing Experience</p>
+    <h2 class="font-display text-4xl md:text-5xl font-extrabold tracking-tight mb-6">
+      proker<span class="text-amber-400">.collective</span>
+    </h2>
+    <div class="w-52 h-[3px] bg-white/10 rounded-full overflow-hidden">
+      <div class="h-full bg-amber-400 rounded-full animate-loadbar"></div>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-neutral-950/75 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-5 h-20 flex items-center justify-between">
+<a href="/" class="flex items-center gap-2.5 font-display text-lg tracking-tight">
+  <img src="/img/prokerlogo.jpg" alt="proker.collective" class="h-9 w-9 object-contain rounded-md" />
+  <span>proker<span class="text-amber-400">.collective</span></span>
+</a>
+      <nav class="flex items-center gap-6 text-sm font-semibold">
+        <a href="/#featured" class="hidden sm:block text-neutral-300 hover:text-amber-400 transition">Highlight</a>
+        <a href="/lineup.html" class="hidden sm:block text-neutral-300 hover:text-amber-400 transition">Lineup</a>
+        <a href="/tickets.html" class="hidden sm:block text-neutral-300 hover:text-amber-400 transition">Tiket</a>
+<a href="/events.html" class="hidden sm:block text-neutral-300 hover:text-amber-400 transition">Events</a>
+<button id="theme-toggle" type="button" onclick="toggleTheme()"
+          title="Ganti Mode Gelap / Terang"
+          class="w-9 h-9 rounded-full bg-white/10 border border-white/15 flex items-center justify-center text-sm hover:bg-white/20 transition">
+          ☀️
+        </button>
+        <a href="/admin" class="text-xs text-neutral-400 hover:text-white transition">Admin</a>
+        <a id="nav-ticket-btn" href="#" target="_blank" rel="noopener"
+           class="hidden px-5 py-2.5 rounded-full bg-amber-400 text-neutral-950 font-bold hover:bg-amber-300 hover:scale-105 transition">
+          BELI TIKET
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="app"></main>
+
+  <footer class="border-t border-white/10 py-10 text-center text-xs text-neutral-500">
+    <p class="font-display text-white text-sm mb-1">proker<span class="text-amber-400">.collective</span></p>
+    &copy; 2026 proker.collective. All rights reserved.
+  </footer>
+
+  <script src="/js/main.js"></script>
+  <script src="/js/theme.js"></script>
+</body>
+</html>

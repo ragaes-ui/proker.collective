@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Events - proker.collective</title>
+  <link rel="icon" type="image/jpeg" href="/img/prokerlogo.jpg" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="bg-neutral-950 text-white antialiased overflow-x-hidden">
+
+  <div id="preloader" class="fixed inset-0 z-[100] bg-neutral-950 flex flex-col items-center justify-center transition-all duration-700 ease-in-out">
+    <h2 class="font-display text-3xl md:text-4xl font-extrabold tracking-tight mb-5">
+      proker<span class="text-amber-400">.collective</span>
+    </h2>
+    <div class="w-44 h-[3px] bg-white/10 rounded-full overflow-hidden">
+      <div class="h-full bg-amber-400 rounded-full animate-loadbar"></div>
+    </div>
+  </div>
+
+  <header class="fixed top-0 inset-x-0 z-50 bg-neutral-950/75 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-5 h-20 flex items-center justify-between">
+      <a href="/" class="font-display text-xl tracking-tight">
+        <a href="/" class="flex items-center gap-2.5 font-display text-lg tracking-tight">
+  <img src="/img/prokerlogo.jpg" alt="proker.collective" class="h-9 w-9 object-contain rounded-md" />
+  <span>proker<span class="text-amber-400">.collective</span></span>
+</a>
+      </a>
+      <nav class="flex items-center gap-6 text-sm font-semibold">
+        <a href="/" class="hidden sm:block text-neutral-300 hover:text-amber-400 transition">Beranda</a>
+        <a href="/lineup.html" class="hidden sm:block text-neutral-300 hover:text-amber-400 transition">Lineup</a>
+        <a href="/tickets.html" class="hidden sm:block text-neutral-300 hover:text-amber-400 transition">Tiket</a>
+        <a href="/events.html" class="hidden sm:block text-amber-400">Events</a>
+<button id="theme-toggle" type="button" onclick="toggleTheme()"
+          title="Ganti Mode Gelap / Terang"
+          class="w-9 h-9 rounded-full bg-white/10 border border-white/15 flex items-center justify-center text-sm hover:bg-white/20 transition">
+          ☀️
+        </button>
+        <a href="/admin" class="text-xs text-neutral-400 hover:text-white transition">Admin</a>
+        <a id="nav-ticket-btn" href="#" target="_blank" rel="noopener"
+           class="hidden px-5 py-2.5 rounded-full bg-amber-400 text-neutral-950 font-bold hover:bg-amber-300 hover:scale-105 transition">
+          BELI TIKET
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="pt-36 pb-24 px-5 max-w-6xl mx-auto min-h-screen">
+    <div class="text-center mb-12">
+      <p class="text-xs font-bold uppercase tracking-[0.35em] text-amber-400 mb-3">Discover</p>
+      <h1 class="font-display text-4xl md:text-6xl font-extrabold mb-3">Semua Event</h1>
+      <p class="text-neutral-400 text-sm md:text-base">Daftar seluruh konser dan festival dari proker.collective</p>
+    </div>
+
+    <div id="events-container"></div>
+  </main>
+
+  <footer class="border-t border-white/10 py-10 text-center text-xs text-neutral-500">
+    <p class="font-display text-white text-sm mb-1">proker<span class="text-amber-400">.collective</span></p>
+    &copy; 2026 proker.collective. All rights reserved.
+  </footer>
+
+  <script src="/js/events.js"></script>
+  <script src="/js/theme.js"></script>
+</body>
+</html>
