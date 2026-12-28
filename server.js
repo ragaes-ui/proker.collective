@@ -10,7 +10,7 @@ const mongoSanitize = require('express-mongo-sanitize');
 const { createClient } = require('@supabase/supabase-js');
 
 const Event = require('./models/Event');
-const Admin = require('./models/Admin');
+const Admin = require('./models/admin');
 const authAdmin = require('./middleware/authAdmin');
 
 const app = express();
