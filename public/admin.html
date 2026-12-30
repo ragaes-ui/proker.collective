@@ -7,26 +7,111 @@
   <link rel="icon" type="image/jpeg" href="/img/prokerlogo.jpg" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <!-- SweetAlert2 -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   <style>
     body { font-family: 'Plus Jakarta Sans', sans-serif; }
     .font-display { font-family: 'Syne', sans-serif; }
+
+    /* Animasi SweetAlert masuk dari kanan ke kiri */
+    @keyframes slideInRight {
+      from {
+        transform: translateX(120%);
+        opacity: 0;
+      }
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+    /* Animasi keluar ke kanan */
+    @keyframes slideOutRight {
+      from {
+        transform: translateX(0);
+        opacity: 1;
+      }
+      to {
+        transform: translateX(120%);
+        opacity: 0;
+      }
+    }
+    .swal-slide-in {
+      animation: slideInRight 0.35s cubic-bezier(0.21, 1.02, 0.73, 1) forwards !important;
+    }
+    .swal-slide-out {
+      animation: slideOutRight 0.25s ease-in forwards !important;
+    }
   </style>
 </head>
 <body class="bg-black text-white antialiased">
 
   <!-- LOGIN SECTION -->
-  <div id="loginBox" class="min-h-screen flex items-center justify-center px-5">
-    <form id="loginForm" class="w-full max-w-sm bg-neutral-950 border border-white/15 p-8 rounded-2xl space-y-5">
-      <div class="text-center">
-        <img src="/img/prokerlogo.jpg" alt="proker.collective" class="w-16 h-16 object-contain mx-auto mb-3 rounded-lg" />
-        <h1 class="font-display text-2xl font-bold">proker.collective</h1>
-        <p class="text-xs text-neutral-400 mt-1">Login Admin Panel</p>
+  <div id="loginBox" class="relative min-h-screen flex items-center justify-center px-5 overflow-hidden bg-neutral-950">
+    <!-- Background Subtle Grid & Ambient Glow -->
+    <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(251,191,36,0.12),transparent_45%)]"></div>
+    <div class="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:48px_48px]"></div>
+
+    <div class="relative z-10 w-full max-w-md">
+      <!-- Card Glassmorphism -->
+      <div class="rounded-3xl bg-neutral-900/60 backdrop-blur-2xl border border-white/10 shadow-[0_24px_80px_rgba(0,0,0,0.65)] p-8 sm:p-10">
+        <!-- Brand Header -->
+        <div class="flex flex-col items-center text-center mb-8">
+          <div class="p-1.5 rounded-2xl bg-white/5 border border-white/10 shadow-inner mb-4">
+            <img src="/img/prokerlogo.jpg" alt="proker.collective" class="w-14 h-14 object-contain rounded-xl" />
+          </div>
+          <h1 class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight">
+            proker<span class="text-amber-400">.collective</span>
+          </h1>
+          <p class="text-xs text-neutral-400 uppercase tracking-[0.28em] mt-2">Admin Console</p>
+        </div>
+
+        <form id="loginForm" class="space-y-4">
+          <div id="loginError" class="hidden p-3.5 rounded-xl bg-red-500/10 border border-red-500/25 text-red-400 text-xs text-center"></div>
+
+          <!-- Username -->
+          <div class="space-y-1.5">
+            <label for="loginUser" class="block text-[11px] font-semibold uppercase tracking-wider text-neutral-400">Username</label>
+            <div class="relative">
+              <svg class="w-4 h-4 text-neutral-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                <path d="M20 21a8 8 0 0 0-16 0"/>
+                <circle cx="12" cy="7" r="4"/>
+              </svg>
+              <input id="loginUser" type="text" placeholder="Masukkan username" required autocomplete="username"
+                class="w-full pl-10 pr-4 py-3 rounded-xl bg-black/50 border border-white/10 text-white text-sm placeholder:text-neutral-600 focus:outline-none focus:border-amber-400/70 focus:ring-2 focus:ring-amber-400/15 transition" />
+            </div>
+          </div>
+
+          <!-- Password -->
+          <div class="space-y-1.5">
+            <label for="loginPass" class="block text-[11px] font-semibold uppercase tracking-wider text-neutral-400">Password</label>
+            <div class="relative">
+              <svg class="w-4 h-4 text-neutral-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+              <input id="loginPass" type="password" placeholder="••••••••" required autocomplete="current-password"
+                class="w-full pl-10 pr-11 py-3 rounded-xl bg-black/50 border border-white/10 text-white text-sm placeholder:text-neutral-600 focus:outline-none focus:border-amber-400/70 focus:ring-2 focus:ring-amber-400/15 transition" />
+              <button type="button" onclick="toggleLoginPass()" aria-label="Tampilkan password"
+                class="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-neutral-500 hover:text-amber-400 transition">
+                <svg id="eyeIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                  <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <button type="submit"
+            class="w-full mt-2 py-3.5 rounded-xl bg-amber-400 text-neutral-950 font-bold text-sm tracking-wide hover:bg-amber-300 active:scale-[0.99] transition shadow-lg shadow-amber-400/15">
+            Masuk ke Dashboard
+          </button>
+        </form>
+
+        <div class="mt-6 pt-5 border-t border-white/10 text-center">
+          <a href="/" class="text-xs text-neutral-400 hover:text-white transition">← Kembali ke Beranda</a>
+        </div>
       </div>
-      <div id="loginError" class="hidden p-3 rounded-xl bg-red-500/10 border border-red-500/30 text-red-400 text-xs"></div>
-      <input id="loginUser" type="text" placeholder="Username" required class="w-full px-4 py-3 rounded-xl bg-black border border-white/15 text-white text-sm focus:outline-none focus:border-white" />
-      <input id="loginPass" type="password" placeholder="Password" required class="w-full px-4 py-3 rounded-xl bg-black border border-white/15 text-white text-sm focus:outline-none focus:border-white" />
-      <button type="submit" class="w-full py-3 rounded-xl bg-white text-black font-bold hover:bg-neutral-200 transition">Masuk</button>
-    </form>
+    </div>
   </div>
 
   <!-- DASHBOARD SECTION -->
@@ -115,6 +200,46 @@
     const getToken = () => localStorage.getItem(TOKEN_KEY);
     let editingEventId = null;
     let cachedEvents = [];
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, (c) => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      }[c]));
+    }
+    // Toggle Show / Hide Password di Login
+    function toggleLoginPass() {
+      const input = document.getElementById('loginPass');
+      const eye = document.getElementById('eyeIcon');
+      const isHidden = input.type === 'password';
+      input.type = isHidden ? 'text' : 'password';
+      eye.innerHTML = isHidden
+        ? '<path d="m2 2 20 20"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/>'
+        : '<path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/>';
+    }
+
+    // Helper SweetAlert2 Toast (Slide dari kanan ke kiri)
+    const Toast = Swal.mixin({
+      toast: true,
+      position: 'top-end',
+      showConfirmButton: false,
+      timer: 3000,
+      timerProgressBar: true,
+      background: '#171717',
+      color: '#ffffff',
+      showClass: { popup: 'swal-slide-in' },
+      hideClass: { popup: 'swal-slide-out' },
+      didOpen: (toast) => {
+        toast.addEventListener('mouseenter', Swal.stopTimer);
+        toast.addEventListener('mouseleave', Swal.resumeTimer);
+      }
+    });
+
+    function showToast(icon, title) {
+      Toast.fire({ icon, title });
+    }
 
     async function checkAuth() {
       const token = getToken();
@@ -155,6 +280,7 @@
     function logout() {
       localStorage.removeItem(TOKEN_KEY);
       showLogin();
+      showToast('info', 'Berhasil logout.');
     }
 
     function toggleProfileBox() {
@@ -180,9 +306,11 @@
         document.getElementById('activeAdminName').textContent = data.username || 'admin';
         document.getElementById('newUsername').value = data.username || '';
         showDashboard();
+        showToast('success', 'Login berhasil! Selamat datang.');
       } else {
         errBox.textContent = data.error || 'Login gagal.';
         errBox.classList.remove('hidden');
+        showToast('error', data.error || 'Username atau password salah.');
       }
     });
 
@@ -206,20 +334,20 @@
         document.getElementById('activeAdminName').textContent = data.username;
         document.getElementById('newPassword').value = '';
         document.getElementById('currentPassword').value = '';
-        alert('Username / Password berhasil diperbarui!');
+        showToast('success', 'Username / Password berhasil diperbarui!');
         toggleProfileBox();
       } else {
-        alert(data.error || 'Gagal memperbarui akun.');
+        showToast('error', data.error || 'Gagal memperbarui akun.');
       }
     });
 
-    function addTicketRow(name = '', price = '', url = '') {
+function addTicketRow(name = '', price = '', url = '') {
       const div = document.createElement('div');
       div.className = 'grid md:grid-cols-3 gap-2 ticket-row';
       div.innerHTML = `
-        <input placeholder="Tier (Presale 1)" value="${name}" class="t-name px-3 py-2 rounded-xl bg-black border border-white/15 text-sm focus:outline-none focus:border-white" />
-        <input placeholder="Harga (Rp 150.000)" value="${price}" class="t-price px-3 py-2 rounded-xl bg-black border border-white/15 text-sm focus:outline-none focus:border-white" />
-        <input placeholder="Link spesifik (opsional)" value="${url}" class="t-url px-3 py-2 rounded-xl bg-black border border-white/15 text-sm focus:outline-none focus:border-white" />
+        <input placeholder="Tier (Presale 1)" value="${escapeHtml(name)}" class="t-name px-3 py-2 rounded-xl bg-black border border-white/15 text-sm focus:outline-none focus:border-white" />
+        <input placeholder="Harga (Rp 150.000)" value="${escapeHtml(price)}" class="t-price px-3 py-2 rounded-xl bg-black border border-white/15 text-sm focus:outline-none focus:border-white" />
+        <input placeholder="Link spesifik (opsional)" value="${escapeHtml(url)}" class="t-url px-3 py-2 rounded-xl bg-black border border-white/15 text-sm focus:outline-none focus:border-white" />
       `;
       document.getElementById('ticketRows').appendChild(div);
     }
@@ -266,7 +394,7 @@
       document.getElementById('cancelEditBtn').classList.add('hidden');
     }
 
-    async function loadAdminEvents() {
+async function loadAdminEvents() {
       const res = await fetch('/api/events');
       const events = await res.json();
       cachedEvents = events;
@@ -282,19 +410,20 @@
         const soonBadge = ev.isComingSoon
           ? '<span class="px-2 py-0.5 text-[10px] rounded-full bg-white/15 text-neutral-300 font-bold border border-white/20">COMING SOON</span>'
           : '';
+        const safeId = escapeHtml(ev._id);
 
         return `
           <div class="p-4 flex justify-between items-center gap-3">
             <div>
               <p class="font-bold flex flex-wrap items-center gap-2">
-                <span>${ev.title}</span>
+                <span>${escapeHtml(ev.title)}</span>
                 ${heroBadge}${soonBadge}
               </p>
-              <p class="text-xs text-neutral-400 mt-0.5">${ev.dateLabel} •${ev.venue}</p>
+              <p class="text-xs text-neutral-400 mt-0.5">${escapeHtml(ev.dateLabel)} • ${escapeHtml(ev.venue)}</p>
             </div>
             <div class="flex items-center gap-3">
-              <button onclick="startEdit('${ev._id}')" class="text-white hover:underline text-xs font-bold">Edit</button>
-              <button onclick="deleteEvent('${ev._id}')" class="text-red-400 hover:text-red-300 text-xs font-bold">Hapus</button>
+              <button onclick="startEdit('${safeId}')" class="text-white hover:underline text-xs font-bold">Edit</button>
+              <button onclick="deleteEvent('${safeId}')" class="text-red-400 hover:text-red-300 text-xs font-bold">Hapus</button>
             </div>
           </div>`;
       }).join('');
@@ -325,23 +454,41 @@
 
       if (res.status === 401) return logout();
       if (res.ok) {
-        alert(editingEventId ? 'Event berhasil diperbarui!' : 'Event berhasil diposting!');
+        showToast('success', editingEventId ? 'Event berhasil diperbarui!' : 'Event berhasil diposting!');
         cancelEdit();
         loadAdminEvents();
       } else {
         const d = await res.json();
-        alert(d.error || 'Gagal menyimpan event.');
+        showToast('error', d.error || 'Gagal menyimpan event.');
       }
     });
 
     async function deleteEvent(id) {
-      if (!confirm('Hapus event ini?')) return;
+      const result = await Swal.fire({
+        title: 'Hapus event ini?',
+        text: 'Data event dan poster akan dihapus permanen.',
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'Ya, Hapus',
+        cancelButtonText: 'Batal',
+        background: '#171717',
+        color: '#ffffff',
+        confirmButtonColor: '#ef4444',
+        cancelButtonColor: '#404040'
+      });
+      if (!result.isConfirmed) return;
+
       const res = await fetch('/api/events/' + id, {
         method: 'DELETE',
         headers: { Authorization: 'Bearer ' + getToken() },
       });
       if (res.status === 401) return logout();
-      loadAdminEvents();
+      if (res.ok) {
+        showToast('success', 'Event berhasil dihapus!');
+        loadAdminEvents();
+      } else {
+        showToast('error', 'Gagal menghapus event.');
+      }
     }
 
     checkAuth();

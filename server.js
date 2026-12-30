@@ -46,7 +46,17 @@ const supabase = createClient(
   process.env.SUPABASE_SERVICE_ROLE_KEY
 );
 const BUCKET = process.env.SUPABASE_BUCKET || 'posters';
-const upload = multer({ storage: multer.memoryStorage() });
+const upload = multer({
+  storage: multer.memoryStorage(),
+  limits: { fileSize: 5 * 1024 * 1024 }, // Maks 5 MB
+  fileFilter: (req, file, cb) => {
+    if (file.mimetype && file.mimetype.startsWith('image/')) {
+      cb(null, true);
+    } else {
+      cb(new Error('Hanya file gambar yang diizinkan!'), false);
+    }
+  },
+});
 
 // API: Login Admin (aman dari injection + bcrypt)
 app.post('/api/auth/login', async (req, res) => {
@@ -207,7 +217,7 @@ app.get('/api/events', async (req, res) => {
     if (fetchMode === 'navigate' || accept.includes('text/html')) {
       return res.status(403).json({ error: 'Forbidden' });
     }
-    
+
     const events = await Event.find().sort({ createdAt: -1 });
     res.json(events);
   } catch (err) {
