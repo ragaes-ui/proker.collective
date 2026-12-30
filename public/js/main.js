@@ -23,6 +23,12 @@ function initScrollReveal() {
   document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 }
 
+function refreshLang() {
+  if (typeof applyLang === 'function') {
+    applyLang(localStorage.getItem('proker_lang') || 'id');
+  }
+}
+
 async function loadHome() {
   try {
     const res = await fetch('/api/events');
@@ -35,12 +41,13 @@ async function loadHome() {
           <div class="absolute inset-0 hero-grid pointer-events-none"></div>
           <div class="absolute inset-0 animate-glow pointer-events-none"></div>
           <div class="relative z-10">
-            <p class="text-xs font-bold uppercase tracking-[0.35em] text-neutral-400 mb-4">Welcome To</p>
+            <p data-i18n="empty_welcome" class="text-xs font-bold uppercase tracking-[0.35em] text-neutral-400 mb-4">Welcome To</p>
             <h1 class="font-display text-4xl md:text-6xl font-extrabold mb-5">proker.collective</h1>
-            <p class="text-neutral-400 mb-8 max-w-md mx-auto">Belum ada event yang diposting saat ini.</p>
-            <a href="/admin" class="px-7 py-3.5 rounded-full bg-white text-black font-bold hover:bg-neutral-200 transition">Posting Event Pertama</a>
+            <p data-i18n="empty_desc" class="text-neutral-400 mb-8 max-w-md mx-auto">Belum ada event yang diposting saat ini.</p>
+            <a href="/admin" data-i18n="empty_btn" class="px-7 py-3.5 rounded-full bg-white text-black font-bold hover:bg-neutral-200 transition">Posting Event Pertama</a>
           </div>
         </section>`;
+      refreshLang();
       hidePreloader();
       return;
     }
@@ -48,12 +55,14 @@ async function loadHome() {
     const featured = events.find(e => e.isFeatured) || events[0];
     const isCS = Boolean(featured.isComingSoon);
     const navBtn = document.getElementById('nav-ticket-btn');
-    if (navBtn) {
+if (navBtn) {
       if (isCS) {
+        navBtn.setAttribute('data-i18n', 'coming_soon');
         navBtn.textContent = 'COMING SOON';
         navBtn.removeAttribute('href');
-        navBtn.className = 'px-5 py-2.5 rounded-full bg-white/10 border border-white/20 text-white font-bold text-xs cursor-not-allowed';
+        navBtn.className = 'hidden sm:inline-flex items-center px-5 py-2.5 rounded-full bg-white/10 border border-white/20 text-white font-bold text-xs cursor-not-allowed whitespace-nowrap';
       } else {
+        navBtn.setAttribute('data-i18n', 'nav_buy_ticket');
         navBtn.href = featured.ticketUrl;
         navBtn.classList.remove('hidden');
       }
@@ -65,8 +74,8 @@ async function loadHome() {
       <section id="tiket" class="py-24 px-5 bg-neutral-950/60 border-y border-white/10 reveal">
         <div class="max-w-6xl mx-auto">
           <div class="text-center mb-12">
-            <p class="text-xs font-bold uppercase tracking-[0.3em] text-neutral-400 mb-2">Get Your Pass</p>
-            <h2 class="font-display text-3xl md:text-5xl font-bold">Kategori Tiket</h2>
+            <p data-i18n="tickets_badge" class="text-xs font-bold uppercase tracking-[0.3em] text-neutral-400 mb-2">Get Your Pass</p>
+            <h2 data-i18n="tickets_title" class="font-display text-3xl md:text-5xl font-bold">Kategori Tiket</h2>
           </div>
           <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
             ${featured.tickets.map(t => `
@@ -74,8 +83,8 @@ async function loadHome() {
                 <h3 class="font-display text-xl mb-2">${t.name}</h3>
                 <p class="text-2xl font-bold text-white mb-6 flex-1">${formatRupiah(t.price)}</p>
                 ${isCS
-                  ? `<span class="block text-center py-3 rounded-xl bg-white/10 border border-white/15 text-neutral-400 font-bold text-sm cursor-not-allowed">COMING SOON</span>`
-                  : `<a href="${t.url || featured.ticketUrl}" target="_blank" rel="noopener"
+                  ? `<span data-i18n="coming_soon" class="block text-center py-3 rounded-xl bg-white/10 border border-white/15 text-neutral-400 font-bold text-sm cursor-not-allowed">COMING SOON</span>`
+                  : `<a href="${t.url || featured.ticketUrl}" target="_blank" rel="noopener" data-i18n="btn_buy_ticket"
                        class="block text-center py-3 rounded-xl bg-white text-black font-bold text-sm hover:bg-neutral-200 transition">
                       Beli Tiket
                     </a>`}
@@ -87,8 +96,8 @@ async function loadHome() {
     const allEventsHtml = `
       <section id="events" class="py-24 px-5 max-w-6xl mx-auto reveal">
         <div class="mb-10">
-          <p class="text-xs font-bold uppercase tracking-[0.3em] text-neutral-400 mb-2">Discover</p>
-          <h2 class="font-display text-3xl md:text-4xl font-bold">Semua Event</h2>
+          <p data-i18n="events_badge" class="text-xs font-bold uppercase tracking-[0.3em] text-neutral-400 mb-2">Discover</p>
+          <h2 data-i18n="events_title" class="font-display text-3xl md:text-4xl font-bold">Semua Event</h2>
         </div>
         <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           ${events.map(ev => `
@@ -99,8 +108,8 @@ async function loadHome() {
                 <h3 class="font-display text-xl mb-1">${ev.title}</h3>
                 <p class="text-sm text-neutral-400 mb-5 flex-1">${ev.venue}</p>
                 ${ev.isComingSoon
-                  ? `<span class="block text-center py-2.5 rounded-xl bg-white/5 border border-white/15 text-neutral-400 font-bold text-sm cursor-not-allowed">COMING SOON</span>`
-                  : `<a href="${ev.ticketUrl}" target="_blank" rel="noopener"
+                  ? `<span data-i18n="coming_soon" class="block text-center py-2.5 rounded-xl bg-white/5 border border-white/15 text-neutral-400 font-bold text-sm cursor-not-allowed">COMING SOON</span>`
+                  : `<a href="${ev.ticketUrl}" target="_blank" rel="noopener" data-i18n="btn_buy_ticket"
                        class="block text-center py-2.5 rounded-xl bg-white/10 hover:bg-white hover:text-black font-bold text-sm transition">
                       Beli Tiket
                     </a>`}
@@ -109,7 +118,7 @@ async function loadHome() {
         </div>
       </section>`;
 
-app.innerHTML = `
+    app.innerHTML = `
       <section class="relative min-h-screen flex flex-col items-center justify-center text-center px-5 pt-24 pb-16 overflow-hidden">
         <!-- Background Foto Panggung Konser -->
         <div class="absolute inset-0 hero-bg-stage pointer-events-none"></div>
@@ -126,13 +135,13 @@ app.innerHTML = `
               <span class="eq-bar"></span>
               <span class="eq-bar"></span>
             </span>
-            Welcome To proker.collective
+            <span data-i18n="hero_badge">Welcome To proker.collective</span>
           </span>
 
           <h1 class="hero-pop delay-2 font-display text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-[1.15] mb-5">
             Feel The Sound.<br /><span class="text-shimmer">Live The Moment.</span>
           </h1>
-          <p class="hero-pop delay-3 text-neutral-300 text-sm md:text-lg max-w-xl mx-auto mb-8 leading-relaxed">
+          <p data-i18n="hero_desc" class="hero-pop delay-3 text-neutral-300 text-sm md:text-lg max-w-xl mx-auto mb-8 leading-relaxed">
             Selamat datang di rumah bagi konser, festival musik, dan pengalaman kolektif paling berkesan.
           </p>
 
@@ -140,30 +149,30 @@ app.innerHTML = `
           <div class="hero-pop delay-4 flex justify-center gap-3 md:gap-4 mb-8">
             <div class="w-16 md:w-20 py-3 rounded-2xl bg-white/5 border border-white/15 backdrop-blur">
               <div id="cd-days" class="font-display text-xl md:text-2xl text-white">00</div>
-              <div class="text-[10px] text-neutral-400 uppercase tracking-widest">Hari</div>
+              <div data-i18n="cd_days" class="text-[10px] text-neutral-400 uppercase tracking-widest">Hari</div>
             </div>
             <div class="w-16 md:w-20 py-3 rounded-2xl bg-white/5 border border-white/15 backdrop-blur">
               <div id="cd-hours" class="font-display text-xl md:text-2xl text-white">00</div>
-              <div class="text-[10px] text-neutral-400 uppercase tracking-widest">Jam</div>
+              <div data-i18n="cd_hours" class="text-[10px] text-neutral-400 uppercase tracking-widest">Jam</div>
             </div>
             <div class="w-16 md:w-20 py-3 rounded-2xl bg-white/5 border border-white/15 backdrop-blur">
               <div id="cd-mins" class="font-display text-xl md:text-2xl text-white">00</div>
-              <div class="text-[10px] text-neutral-400 uppercase tracking-widest">Menit</div>
+              <div data-i18n="cd_mins" class="text-[10px] text-neutral-400 uppercase tracking-widest">Menit</div>
             </div>
             <div class="w-16 md:w-20 py-3 rounded-2xl bg-white/5 border border-white/15 backdrop-blur">
               <div id="cd-secs" class="font-display text-xl md:text-2xl text-white">00</div>
-              <div class="text-[10px] text-neutral-400 uppercase tracking-widest">Detik</div>
+              <div data-i18n="cd_secs" class="text-[10px] text-neutral-400 uppercase tracking-widest">Detik</div>
             </div>
           </div>`}
 
           <div class="hero-pop delay-5 flex flex-wrap justify-center gap-4">
             ${isCS
-              ? `<span class="px-7 py-3.5 rounded-full bg-white/10 border border-white/20 text-white font-bold text-sm cursor-not-allowed">COMING SOON</span>`
-              : `<a href="${featured.ticketUrl}" target="_blank" rel="noopener"
+              ? `<span data-i18n="coming_soon" class="px-7 py-3.5 rounded-full bg-white/10 border border-white/20 text-white font-bold text-sm cursor-not-allowed">COMING SOON</span>`
+              : `<a href="${featured.ticketUrl}" target="_blank" rel="noopener" data-i18n="hero_buy_now"
                    class="px-7 py-3.5 rounded-full bg-white text-black font-bold text-sm hover:bg-neutral-200 hover:scale-105 transition">
                   Beli Tiket Sekarang
                 </a>`}
-            <a href="/lineup.html"
+            <a href="/lineup.html" data-i18n="hero_lineup_btn"
                class="px-7 py-3.5 rounded-full bg-white/5 border border-white/15 font-semibold text-sm hover:bg-white/10 transition">
               Lihat Lineup →
             </a>
@@ -188,12 +197,12 @@ app.innerHTML = `
             <p class="text-neutral-300 mb-8 leading-relaxed">${featured.description || ''}</p>
             <div class="flex flex-wrap gap-3">
               ${isCS
-                ? `<span class="px-8 py-4 rounded-full bg-white/10 border border-white/20 text-white font-bold cursor-not-allowed">COMING SOON</span>`
-                : `<a href="${featured.ticketUrl}" target="_blank" rel="noopener"
+                ? `<span data-i18n="coming_soon" class="px-8 py-4 rounded-full bg-white/10 border border-white/20 text-white font-bold cursor-not-allowed">COMING SOON</span>`
+                : `<a href="${featured.ticketUrl}" target="_blank" rel="noopener" data-i18n="featured_buy_btn"
                      class="px-8 py-4 rounded-full bg-white text-black font-bold hover:bg-neutral-200 transition">
                     Amankan Tiketmu
                   </a>`}
-              <a href="/lineup.html"
+              <a href="/lineup.html" data-i18n="featured_lineup_btn"
                  class="px-8 py-4 rounded-full bg-white/5 border border-white/15 font-semibold hover:bg-white/10 transition">
                 Cek Lineup
               </a>
@@ -203,7 +212,7 @@ app.innerHTML = `
             <div class="rounded-3xl overflow-hidden border border-white/15 shadow-2xl">
               <img src="${featured.poster}" alt="${featured.title}" class="w-full h-auto object-cover" />
             </div>` : `
-            <div class="h-80 rounded-3xl bg-neutral-950 border border-white/15 flex items-center justify-center font-display text-2xl text-neutral-500">
+            <div data-i18n="poster_coming_soon" class="h-80 rounded-3xl bg-neutral-950 border border-white/15 flex items-center justify-center font-display text-2xl text-neutral-500">
               Poster Coming Soon
             </div>`}
         </div>
@@ -213,7 +222,7 @@ app.innerHTML = `
       ${allEventsHtml}
     `;
 
-const targetTime = new Date(featured.countdownTarget).getTime();
+    const targetTime = new Date(featured.countdownTarget).getTime();
     if (!isCS && !isNaN(targetTime)) {
       const updateCD = () => {
         const diff = Math.max(0, targetTime - Date.now());
@@ -226,10 +235,12 @@ const targetTime = new Date(featured.countdownTarget).getTime();
       setInterval(updateCD, 1000);
     }
 
+    refreshLang();
     initScrollReveal();
     hidePreloader();
   } catch (err) {
-    document.getElementById('app').innerHTML = `<div class="min-h-screen flex items-center justify-center text-red-400">Gagal memuat data event.</div>`;
+    document.getElementById('app').innerHTML = `<div data-i18n="load_error" class="min-h-screen flex items-center justify-center text-red-400">Gagal memuat data event.</div>`;
+    refreshLang();
     hidePreloader();
   }
 }

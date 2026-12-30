@@ -13,7 +13,7 @@
 
   <!-- PRELOADER -->
   <div id="preloader" class="fixed inset-0 z-[100] bg-neutral-950 flex flex-col items-center justify-center px-5 text-center transition-all duration-700 ease-in-out">
-    <p class="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.35em] sm:tracking-[0.45em] text-amber-400/80 mb-3 animate-pulse">Preparing Experience</p>
+    <p data-i18n="preloader_sub" class="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.35em] sm:tracking-[0.45em] text-amber-400/80 mb-3 animate-pulse">Preparing Experience</p>
     <h2 class="font-display text-2xl sm:text-4xl md:text-5xl font-extrabold tracking-tight mb-6 max-w-full">
       proker<span class="text-amber-400">.collective</span>
     </h2>
@@ -29,17 +29,28 @@
         <img src="/img/prokerlogo.jpg" alt="proker.collective" class="h-8 w-8 sm:h-9 sm:w-9 object-contain rounded-md" />
         <span class="truncate">proker<span class="text-amber-400">.collective</span></span>
       </a>
-      <nav class="flex items-center gap-2 sm:gap-6 text-sm font-semibold shrink-0">
-        <a href="/" class="hidden sm:block text-neutral-300 hover:text-amber-400 transition">Beranda</a>
-        <a href="/lineup.html" class="hidden sm:block text-amber-400">Lineup</a>
-        <a href="/tickets.html" class="hidden sm:block text-neutral-300 hover:text-amber-400 transition">Tiket</a>
-        <a href="/events.html" class="hidden sm:block text-neutral-300 hover:text-amber-400 transition">Events</a>
+      <nav class="flex items-center gap-2 sm:gap-5 text-sm font-semibold shrink-0">
+        <a href="/" data-i18n="nav_home" class="hidden sm:block text-neutral-300 hover:text-amber-400 transition">Beranda</a>
+        <a href="/lineup.html" data-i18n="nav_lineup" class="hidden sm:block text-amber-400">Lineup</a>
+        <a href="/tickets.html" data-i18n="nav_tickets" class="hidden sm:block text-neutral-300 hover:text-amber-400 transition">Tiket</a>
+        <a href="/events.html" data-i18n="nav_events" class="hidden sm:block text-neutral-300 hover:text-amber-400 transition">Events</a>
+
+        <!-- TOMBOL GANTI BAHASA -->
+        <button id="lang-toggle" type="button" onclick="toggleLang()"
+          title="Ganti Bahasa / Switch Language"
+          class="h-8 sm:h-9 px-2.5 shrink-0 rounded-full bg-white/10 border border-white/15 flex items-center gap-1.5 hover:bg-white/20 transition">
+          <img src="https://flagcdn.com/w20/id.png" alt="ID" class="w-4 h-3 object-cover rounded-[2px]" />
+          <span class="text-[11px] font-bold tracking-wide">ID</span>
+        </button>
+
+        <!-- TOMBOL GANTI TEMA -->
         <button id="theme-toggle" type="button" onclick="toggleTheme()"
           title="Ganti Mode Gelap / Terang"
           class="w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-full bg-white/10 border border-white/15 flex items-center justify-center text-xs sm:text-sm hover:bg-white/20 transition">
           ☀️
         </button>
-        <a id="nav-ticket-btn" href="#" target="_blank" rel="noopener"
+
+        <a id="nav-ticket-btn" href="#" target="_blank" rel="noopener" data-i18n="nav_buy_ticket"
            class="hidden px-3 py-1.5 sm:px-5 sm:py-2.5 rounded-full bg-amber-400 text-neutral-950 font-bold text-[11px] sm:text-sm whitespace-nowrap hover:bg-amber-300 hover:scale-105 transition">
           BELI TIKET
         </a>
@@ -49,18 +60,18 @@
 
   <main class="pt-32 sm:pt-36 pb-24 px-5 max-w-6xl mx-auto min-h-screen">
     <div class="text-center mb-12">
-      <p class="text-xs font-bold uppercase tracking-[0.35em] text-amber-400 mb-3">Performers</p>
-      <h1 class="font-display text-4xl md:text-6xl font-extrabold mb-3">Official Lineup</h1>
+      <p data-i18n="lineup_badge" class="text-xs font-bold uppercase tracking-[0.35em] text-amber-400 mb-3">Performers</p>
+      <h1 data-i18n="lineup_title" class="font-display text-4xl md:text-6xl font-extrabold mb-3">Official Lineup</h1>
       <p id="event-subtitle" class="text-neutral-400 text-sm md:text-base"></p>
     </div>
 
     <div id="lineup-container"></div>
 
-<!-- OFFICIAL PLAYLIST (SPOTIFY EMBED) -->
+    <!-- OFFICIAL PLAYLIST (SPOTIFY EMBED) -->
     <section class="mt-20">
       <div class="text-center mb-8">
-        <p class="text-xs font-bold uppercase tracking-[0.35em] text-amber-400 mb-2">Warm Up</p>
-        <h2 class="font-display text-2xl sm:text-4xl font-extrabold">Official Playlist</h2>
+        <p data-i18n="playlist_badge" class="text-xs font-bold uppercase tracking-[0.35em] text-amber-400 mb-2">Warm Up</p>
+        <h2 data-i18n="playlist_title" class="font-display text-2xl sm:text-4xl font-extrabold">Official Playlist</h2>
       </div>
 
       <!-- Container List Lagu (Compact) -->
@@ -77,10 +88,9 @@
           loading="lazy">
         </iframe>
 
-        <!-- Lagu 2 (tinggal ganti ID_LAGU_2) -->
         <iframe
           style="border-radius: 12px"
-          src="https://open.spotify.com/embed/track/5DcsPJ5VVz8V8YoLVO2T05?utm_source=generator&si=798fc7fa39754c56"
+          src="https://open.spotify.com/embed/track/5DcsPJ5VVz8V8YoLVO2T05?utm_source=generator&theme=0"
           width="100%"
           height="152"
           frameBorder="0"
@@ -89,9 +99,9 @@
           loading="lazy">
         </iframe>
 
-                <iframe
+        <iframe
           style="border-radius: 12px"
-          src="https://open.spotify.com/embed/track/5rDlgdli7szsCEtipq96Mh?utm_source=generator&si=074baa6fa7aa4d84"
+          src="https://open.spotify.com/embed/track/5rDlgdli7szsCEtipq96Mh?utm_source=generator&theme=0"
           width="100%"
           height="152"
           frameBorder="0"
@@ -100,9 +110,9 @@
           loading="lazy">
         </iframe>
 
-                        <iframe
+        <iframe
           style="border-radius: 12px"
-          src="https://open.spotify.com/embed/track/4DrODtZd9yTDNRCsMs8fiI?utm_source=generator&si=dd425484c36342c4"
+          src="https://open.spotify.com/embed/track/4DrODtZd9yTDNRCsMs8fiI?utm_source=generator&theme=0"
           width="100%"
           height="152"
           frameBorder="0"
@@ -111,9 +121,9 @@
           loading="lazy">
         </iframe>
 
-                                <iframe
+        <iframe
           style="border-radius: 12px"
-          src="https://open.spotify.com/embed/track/5QeDHXX4R4ypq2wMy7jRDP?utm_source=generator&si=1e30145dc75d457e"
+          src="https://open.spotify.com/embed/track/5QeDHXX4R4ypq2wMy7jRDP?utm_source=generator&theme=0"
           width="100%"
           height="152"
           frameBorder="0"
@@ -122,9 +132,9 @@
           loading="lazy">
         </iframe>
 
-                                        <iframe
+        <iframe
           style="border-radius: 12px"
-          src="https://open.spotify.com/embed/track/608Llv4mI98jI2EMAvd1NB?utm_source=generator&si=ee6541fceff34037"
+          src="https://open.spotify.com/embed/track/608Llv4mI98jI2EMAvd1NB?utm_source=generator&theme=0"
           width="100%"
           height="152"
           frameBorder="0"
@@ -133,9 +143,9 @@
           loading="lazy">
         </iframe>
 
-                                                <iframe
+        <iframe
           style="border-radius: 12px"
-          src="https://open.spotify.com/embed/track/6ne24uxM9G8RtBlPy4fPRd?utm_source=generator&si=4eab729f80d24e48"
+          src="https://open.spotify.com/embed/track/6ne24uxM9G8RtBlPy4fPRd?utm_source=generator&theme=0"
           width="100%"
           height="152"
           frameBorder="0"
@@ -143,16 +153,16 @@
           allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
           loading="lazy">
         </iframe>
-        <!-- Mau tambah lagu lagi? Copy-paste satu blok <iframe> di atas ke sini -->
       </div>
     </section>
+  </main>
 
   <footer class="border-t border-white/10 py-10 text-center text-xs text-neutral-500">
     <p class="font-display text-white text-sm mb-1">proker<span class="text-amber-400">.collective</span></p>
-    &copy; 2026 proker.collective. All rights reserved.
+    <span data-i18n="footer_rights">&copy; 2026 proker.collective. All rights reserved.</span>
   </footer>
 
-<!-- MOBILE BOTTOM TAB BAR (Floating Liquid Glass) -->
+  <!-- MOBILE BOTTOM TAB BAR (Floating Liquid Glass) -->
   <nav class="sm:hidden fixed bottom-4 inset-x-4 z-50 rounded-full bg-neutral-900/55 backdrop-blur-2xl backdrop-saturate-150 border border-white/20 shadow-[0_8px_32px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.25)]">
     <div class="grid grid-cols-4 h-16 px-2">
       <!-- Home -->
@@ -160,17 +170,17 @@
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
           <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1v-9.5Z"/>
         </svg>
-        <span>Home</span>
+        <span data-i18n="tab_home">Home</span>
       </a>
 
       <!-- Lineup -->
-      <a href="/lineup.html" class="flex flex-col items-center justify-center gap-1 text-[10px] font-semibold text-neutral-400 hover:text-amber-400 transition">
+      <a href="/lineup.html" class="flex flex-col items-center justify-center gap-1 text-[10px] font-semibold text-amber-400 transition">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
           <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
           <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
           <line x1="12" x2="12" y1="19" y2="22"/>
         </svg>
-        <span>Lineup</span>
+        <span data-i18n="tab_lineup">Lineup</span>
       </a>
 
       <!-- Tiket -->
@@ -179,7 +189,7 @@
           <path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/>
           <path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/>
         </svg>
-        <span>Tiket</span>
+        <span data-i18n="tab_tickets">Tiket</span>
       </a>
 
       <!-- Events -->
@@ -190,12 +200,13 @@
           <line x1="8" x2="8" y1="2" y2="6"/>
           <line x1="3" x2="21" y1="10" y2="10"/>
         </svg>
-        <span>Events</span>
+        <span data-i18n="tab_events">Events</span>
       </a>
     </div>
   </nav>
 
   <script src="/js/theme.js"></script>
+  <script src="/js/lang.js"></script>
   <script src="/js/lineup.js"></script>
 </body>
 </html>

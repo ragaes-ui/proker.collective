@@ -7,6 +7,12 @@ function hidePreloader() {
   }, 600);
 }
 
+function refreshLang() {
+  if (typeof applyLang === 'function') {
+    applyLang(localStorage.getItem('proker_lang') || 'id');
+  }
+}
+
 async function loadEventsPage() {
   try {
     const res = await fetch('/api/events');
@@ -14,7 +20,8 @@ async function loadEventsPage() {
     const container = document.getElementById('events-container');
 
     if (!events.length) {
-      container.innerHTML = `<p class="text-center text-neutral-400 py-20">Belum ada event yang diposting saat ini.</p>`;
+      container.innerHTML = `<p data-i18n="empty_desc" class="text-center text-neutral-400 py-20">Belum ada event yang diposting saat ini.</p>`;
+      refreshLang();
       hidePreloader();
       return;
     }
@@ -24,10 +31,12 @@ async function loadEventsPage() {
     const navBtn = document.getElementById('nav-ticket-btn');
     if (navBtn) {
       if (isCS) {
+        navBtn.setAttribute('data-i18n', 'coming_soon');
         navBtn.textContent = 'COMING SOON';
         navBtn.removeAttribute('href');
         navBtn.className = 'px-5 py-2.5 rounded-full bg-white/10 border border-white/20 text-white font-bold text-xs cursor-not-allowed';
       } else {
+        navBtn.setAttribute('data-i18n', 'nav_buy_ticket');
         navBtn.href = featured.ticketUrl;
         navBtn.classList.remove('hidden');
       }
@@ -48,8 +57,8 @@ async function loadEventsPage() {
         : '<div class="flex-1"></div>';
 
       const btnHtml = ev.isComingSoon
-        ? '<span class="block text-center py-2.5 rounded-xl bg-white/5 border border-white/15 text-neutral-400 font-bold text-sm cursor-not-allowed">COMING SOON</span>'
-        : '<a href="' + ev.ticketUrl + '" target="_blank" rel="noopener" class="block text-center py-2.5 rounded-xl bg-white/10 hover:bg-white hover:text-black font-bold text-sm transition">Beli Tiket</a>';
+        ? '<span data-i18n="coming_soon" class="block text-center py-2.5 rounded-xl bg-white/5 border border-white/15 text-neutral-400 font-bold text-sm cursor-not-allowed">COMING SOON</span>'
+        : '<a href="' + ev.ticketUrl + '" target="_blank" rel="noopener" data-i18n="btn_buy_ticket" class="block text-center py-2.5 rounded-xl bg-white/10 hover:bg-white hover:text-black font-bold text-sm transition">Beli Tiket</a>';
 
       cardsHtml += `
         <div class="rounded-2xl bg-neutral-950 border border-white/15 overflow-hidden flex flex-col hover:border-white/50 hover:-translate-y-1.5 transition duration-300">
@@ -68,9 +77,11 @@ async function loadEventsPage() {
     }
 
     container.innerHTML = `<div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">${cardsHtml}</div>`;
+    refreshLang();
     hidePreloader();
   } catch (err) {
-    document.getElementById('events-container').innerHTML = `<p class="text-center text-red-400 py-20">Gagal memuat daftar event.</p>`;
+    document.getElementById('events-container').innerHTML = `<p data-i18n="events_error" class="text-center text-red-400 py-20">Gagal memuat daftar event.</p>`;
+    refreshLang();
     hidePreloader();
   }
 }

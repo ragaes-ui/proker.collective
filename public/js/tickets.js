@@ -13,6 +13,12 @@ function hidePreloader() {
   }, 600);
 }
 
+function refreshLang() {
+  if (typeof applyLang === 'function') {
+    applyLang(localStorage.getItem('proker_lang') || 'id');
+  }
+}
+
 async function loadTicketsPage() {
   try {
     const res = await fetch('/api/events');
@@ -20,7 +26,8 @@ async function loadTicketsPage() {
     const container = document.getElementById('tickets-container');
 
     if (!events.length) {
-      container.innerHTML = `<p class="text-center text-neutral-400 py-20">Belum ada tiket yang tersedia saat ini.</p>`;
+      container.innerHTML = `<p data-i18n="tickets_empty" class="text-center text-neutral-400 py-20">Belum ada tiket yang tersedia saat ini.</p>`;
+      refreshLang();
       hidePreloader();
       return;
     }
@@ -37,12 +44,13 @@ async function loadTicketsPage() {
     if (!featured.tickets?.length) {
       container.innerHTML = `
         <div class="text-center py-16">
-          <p class="text-neutral-400 mb-6">Kategori tiket belum dirinci. Kamu bisa langsung membeli melalui tautan utama.</p>
-          <a href="${featured.ticketUrl}" target="_blank" rel="noopener"
+          <p data-i18n="tickets_unlisted" class="text-neutral-400 mb-6">Kategori tiket belum dirinci. Kamu bisa langsung membeli melalui tautan utama.</p>
+          <a href="${featured.ticketUrl}" target="_blank" rel="noopener" data-i18n="hero_buy_now"
              class="inline-block px-8 py-4 rounded-full bg-amber-400 text-neutral-950 font-bold hover:bg-amber-300 transition">
             Beli Tiket Sekarang
           </a>
         </div>`;
+      refreshLang();
       hidePreloader();
       return;
     }
@@ -53,16 +61,18 @@ async function loadTicketsPage() {
           <div class="p-6 rounded-2xl bg-neutral-900 border border-white/10 hover:border-amber-400/60 hover:-translate-y-1.5 transition duration-300 flex flex-col">
             <h3 class="font-display text-xl mb-2">${t.name}</h3>
             <p class="text-2xl font-bold text-amber-400 mb-6 flex-1">${formatRupiah(t.price)}</p>
-            <a href="${t.url || featured.ticketUrl}" target="_blank" rel="noopener"
+            <a href="${t.url || featured.ticketUrl}" target="_blank" rel="noopener" data-i18n="btn_buy_ticket"
                class="block text-center py-3 rounded-xl bg-amber-400 text-neutral-950 font-bold text-sm hover:bg-amber-300 transition">
               Beli Tiket
             </a>
           </div>`).join('')}
       </div>
     `;
+    refreshLang();
     hidePreloader();
   } catch (err) {
-    document.getElementById('tickets-container').innerHTML = `<p class="text-center text-red-400 py-20">Gagal memuat data tiket.</p>`;
+    document.getElementById('tickets-container').innerHTML = `<p data-i18n="tickets_error" class="text-center text-red-400 py-20">Gagal memuat data tiket.</p>`;
+    refreshLang();
     hidePreloader();
   }
 }

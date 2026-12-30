@@ -7,6 +7,12 @@ function hidePreloader() {
   }, 600);
 }
 
+function refreshLang() {
+  if (typeof applyLang === 'function') {
+    applyLang(localStorage.getItem('proker_lang') || 'id');
+  }
+}
+
 function groupLineups(lineups) {
   const groups = {};
   const hasColon = lineups.some(item => item.includes(':'));
@@ -49,7 +55,8 @@ async function loadLineupPage() {
     const container = document.getElementById('lineup-container');
 
     if (!events.length) {
-      container.innerHTML = `<p class="text-center text-neutral-400 py-20">Belum ada lineup yang diumumkan.</p>`;
+      container.innerHTML = `<p data-i18n="lineup_empty" class="text-center text-neutral-400 py-20">Belum ada lineup yang diumumkan.</p>`;
+      refreshLang();
       hidePreloader();
       return;
     }
@@ -63,7 +70,8 @@ async function loadLineupPage() {
     }
 
     if (!featured.lineups?.length) {
-      container.innerHTML = `<p class="text-center text-neutral-400 py-20">Lineup untuk event ini segera diumumkan.</p>`;
+      container.innerHTML = `<p data-i18n="lineup_soon" class="text-center text-neutral-400 py-20">Lineup untuk event ini segera diumumkan.</p>`;
+      refreshLang();
       hidePreloader();
       return;
     }
@@ -71,11 +79,14 @@ async function loadLineupPage() {
     const groups = groupLineups(featured.lineups);
     const keys = Object.keys(groups);
 
-    const tabsHtml = keys.map((key, idx) => `
-      <button onclick="switchTab('tab-${idx}')" data-tab="tab-${idx}"
+    const tabsHtml = keys.map((key, idx) => {
+      const i18nAttr = key === 'Semua Lineup' ? 'data-i18n="lineup_all_tab"' : '';
+      return `
+      <button onclick="switchTab('tab-${idx}')" data-tab="tab-${idx}" ${i18nAttr}
         class="lineup-tab-btn px-6 py-2.5 rounded-full text-sm font-bold transition ${idx === 0 ? 'bg-amber-400 text-neutral-950 shadow-lg shadow-amber-400/20' : 'bg-white/5 text-neutral-300 border border-white/10 hover:bg-white/10'}">
         ${key}
-      </button>`).join('');
+      </button>`;
+    }).join('');
 
     const panelsHtml = keys.map((key, idx) => `
       <div id="tab-${idx}" class="lineup-tab-panel tab-panel ${idx === 0 ? '' : 'hidden'}">
@@ -91,9 +102,11 @@ async function loadLineupPage() {
       <div class="flex flex-wrap justify-center gap-3 mb-12">${tabsHtml}</div>
       ${panelsHtml}
     `;
+    refreshLang();
     hidePreloader();
   } catch (err) {
-    document.getElementById('lineup-container').innerHTML = `<p class="text-center text-red-400 py-20">Gagal memuat lineup.</p>`;
+    document.getElementById('lineup-container').innerHTML = `<p data-i18n="lineup_error" class="text-center text-red-400 py-20">Gagal memuat lineup.</p>`;
+    refreshLang();
     hidePreloader();
   }
 }
