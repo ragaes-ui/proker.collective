@@ -304,7 +304,10 @@ app.delete('/api/events/:id', authAdmin, async (req, res) => {
 app.get('/admin', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'admin.html'));
 });
-
+// Handler 404 untuk semua route yang tidak ditemukan
+app.use((req, res) => {
+  res.status(404).sendFile(path.join(__dirname, 'public', '404.html'));
+});
 const PORT = process.env.PORT || 3000;
 if (process.env.NODE_ENV !== 'production' && !process.env.VERCEL) {
   app.listen(PORT, () => console.log(`Server jalan di http://localhost:${PORT}`));
