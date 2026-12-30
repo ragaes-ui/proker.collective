@@ -201,6 +201,13 @@ app.put('/api/events/:id', authAdmin, upload.single('poster'), async (req, res) 
 // API Publik: Ambil semua event
 app.get('/api/events', async (req, res) => {
   try {
+    // Blokir jika dibuka langsung dari address bar browser
+    const fetchMode = req.headers['sec-fetch-mode'];
+    const accept = req.headers['accept'] || '';
+    if (fetchMode === 'navigate' || accept.includes('text/html')) {
+      return res.status(403).json({ error: 'Forbidden' });
+    }
+    
     const events = await Event.find().sort({ createdAt: -1 });
     res.json(events);
   } catch (err) {
